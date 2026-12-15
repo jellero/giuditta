@@ -115,7 +115,7 @@ function page_start(string $title, string $desc, array $o = []): void {
 <meta name="theme-color" content="#2b3521">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=7">
 <?= $lds ?>
 </head>
 <body<?= !empty($o['body']) ? ' ' . $o['body'] : '' ?>>

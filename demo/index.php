@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/inc/layout.php';
 
-$featured = array_slice(array_values(array_filter($PRODUCTS, function ($p) { return !empty($p['featured']) && sellable($p); })), 0, 4);
+$featured = array_slice(array_values(array_filter($PRODUCTS, function ($p) { return !empty($p['featured']) && sellable($p); })), 0, 5); // Gubana 1000, Gubana 850, Cuor di Gubana, Cucciola, Colombana
 
 page_start('Gubana artigianale delle Valli del Natisone | Giuditta Teresa',
     'Gubana, Strucchi e Colombana fatti a mano ad Azzida, Valli del Natisone, dal 1981. Primo premio al Gubana Day. Spedizione in tutta Italia e consegna diretta in Friuli.',
@@ -54,7 +54,7 @@ page_start('Gubana artigianale delle Valli del Natisone | Giuditta Teresa',
       <h2>I nostri dolci</h2>
       <p class="muted">Pochi dolci, fatti bene. Abbiamo cominciato con la Gubana e negli anni abbiamo aggiunto solo ciò che nasce dallo stesso ripieno e dalla stessa cura.</p>
     </div>
-    <div class="grid"><?= cards($featured) ?></div>
+    <div class="grid grid-5"><?= cards($featured) ?></div>
     <p class="center" style="margin-top:36px"><a class="btn btn-ghost" href="shop.php">Vedi tutti i dolci</a></p>
   </div>
 </section>

@@ -93,7 +93,6 @@ di Shopify: chi manomette il browser non può cambiarlo.
 ## Prima di andare online (obbligatorio)
 
 - [ ] Verificare in Shopify i costi di spedizione, consegna in Friuli e ritiro (vedi sezione 2).
-- [ ] **Strucchi 300 g** non c'è su Shopify: crearlo e mettere la variante in `catalog.json`, oppure lasciarlo fuori.
 - [ ] Testi della **Cucciola** (nuova su Shopify) da rileggere.
 - [ ] **Prezzi da inserire**: Tronco, Mini Gubana, Focaccia, Torta Silvana (finché mancano: "su prenotazione").
 - [ ] **Ingredienti, allergeni, conservazione** per ogni prodotto (Reg. UE 1169/2011).

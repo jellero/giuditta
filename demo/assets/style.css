@@ -330,3 +330,8 @@ p { margin: 0 0 1em; }
 
 .footer-credit a { color: #fff; text-decoration: none; }
 .footer-credit a:hover { text-decoration: underline; }
+
+/* Home: i 5 dolci in evidenza su una riga sugli schermi larghi */
+@media (min-width: 1100px) { .grid-5 { grid-template-columns: repeat(5, 1fr); } }
+.product-foot .price { white-space: nowrap; }
+@media (min-width: 1100px) { .grid-5 .product-foot .btn { padding-left: .8rem; padding-right: .8rem; } }

@@ -179,24 +179,8 @@
       "allergens": "",
       "shelf": "",
       "shopify_variant": "54489879052613",
-      "_verificare_testi": "Testo scritto da noi: controllare descrizione e ingredienti"
-    },
-    {
-      "id": "strucchi-300",
-      "name": "Strucchi",
-      "weight": "300 g",
-      "pack": "Scatola",
-      "price_cents": 1200,
-      "image": "strucchi-scatola.jpg",
-      "available": false,
-      "featured": true,
-      "short": "I fagottini tipici delle Valli del Natisone, con il ripieno della Gubana.",
-      "description": "Gli Strucchi sono piccoli fagottini di pasta che racchiudono il ripieno della Gubana, poi fritti e spolverati di zucchero. Un dolce antico delle Valli del Natisone, che nel nostro laboratorio prepariamo ancora a mano, uno a uno.",
-      "serve": "Da soli, come pasticcino, o in un vassoio per le feste.",
-      "ingredients": "",
-      "allergens": "",
-      "shelf": "",
-      "_nota": "Non presente su Shopify: non acquistabile online"
+      "_verificare_testi": "Testo scritto da noi: controllare descrizione e ingredienti",
+      "featured": true
     },
     {
       "id": "strucchi-200",
