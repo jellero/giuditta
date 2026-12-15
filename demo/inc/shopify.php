@@ -114,5 +114,7 @@ function shopify_checkout_url(array $priced): string {
     }
     $url = (string) $c['cart']['checkoutUrl'];
     if (strpos($url, 'https://') !== 0) throw new ShopifyError('Shopify non risponde.');
-    return $url;
+    // Come il Buy Button del sito attuale: con il canale buy_button il checkout funziona
+    // anche con il piano Starter (negozio online chiuso da password).
+    return $url . (strpos($url, '?') === false ? '?' : '&') . 'channel=buy_button&_fd=0';
 }

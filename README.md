@@ -34,10 +34,8 @@ demo/                         ← tutto il sito: si carica così com'è sull'hos
 Il sito legge da Shopify **prezzi e disponibilità** (ogni 10 minuti) e, al momento di pagare,
 crea un carrello Shopify e porta il cliente al checkout di Shopify.
 
-1. **Togliere la password del negozio**: Shopify → *Negozio online → Preferenze →
-   Protezione con password* → disattivare. Finché c'è la password ("Prossimamente")
-   il cliente che va a pagare finisce sulla pagina della password e non può comprare
-   (succede anche con i pulsanti "Acquista" del sito vecchio).
+1. Funziona con il piano **Starter** e il negozio online chiuso da password: il sito usa il
+   canale *Buy Button*, come i pulsanti "Acquista" del sito attuale. Non va cambiato niente.
 2. Ogni prodotto venduto deve essere **attivo e pubblicato** sul canale *Buy Button* (o *Headless*).
    Un prodotto esaurito o non pubblicato sparisce dal carrello del sito da solo.
 3. **Spedizioni** (*Impostazioni → Spedizione e consegna*), allineate a quanto il sito mostra nel carrello:
@@ -85,7 +83,7 @@ di Shopify: chi manomette il browser non può cambiarlo.
 
 ## Prima di andare online (obbligatorio)
 
-- [ ] **Togliere la password** del negozio Shopify e impostare consegna locale e ritiro (vedi sezione 2).
+- [ ] Verificare in Shopify i costi di spedizione, consegna in Friuli e ritiro (vedi sezione 2).
 - [ ] **Strucchi 300 g** non c'è su Shopify: crearlo e mettere la variante in `catalog.json`, oppure lasciarlo fuori.
 - [ ] Testi della **Cucciola** (nuova su Shopify) da rileggere.
 - [ ] **Prezzi da inserire**: Tronco, Mini Gubana, Focaccia, Torta Silvana (finché mancano: "su prenotazione").
