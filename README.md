@@ -51,13 +51,28 @@ Un prodotto si collega a Shopify con il campo `shopify_variant` in `catalog.json
 
 ## 3. Quando la demo diventa il sito ufficiale
 
-1. In `inc/config.php` metti `DEMO = false`.
-2. Sposta il contenuto di `demo/` nella cartella principale (dopo aver salvato il vecchio sito).
-3. Su Google Search Console indica la mappa: `https://www.giudittateresa.com/sitemap.php`.
-4. Incolla in cima al `.htaccess` principale il contenuto di **`redirect-dal-vecchio-sito.htaccess`**:
-   porta ciascuno dei 63 vecchi indirizzi Drupal (pagine, schede prodotto, blog, rassegna…)
-   alla pagina nuova corrispondente con un redirect 301, così Google trasferisce il posizionamento.
-5. Dopo il passaggio, controlla in Search Console → *Pagine* che non compaiano errori 404.
+Non c'è niente da modificare nei file: il sito capisce da solo dove si trova.
+
+| | demo.giudittateresa.com | www.giudittateresa.com |
+|---|---|---|
+| Google | non indicizza (noindex + robots.txt) | indicizza, mappa in `sitemap.php` |
+| Fascia "Anteprima" | sì | no |
+| Google Analytics + banner cookie | no | sì (G-BS7T1N8XSW, solo dopo il consenso) |
+
+Già incluso in `.htaccess`:
+- redirect 301 di **tutti i 63 vecchi indirizzi** Drupal verso le pagine nuove
+  (stesso contenuto di `redirect-dal-vecchio-sito.htaccess`);
+- `giudittateresa.com` → `www.giudittateresa.com`;
+- le vecchie pagine di prova (copia, test, dio, mysql, dat) rispondono "non esiste più".
+
+Il giorno del cambio:
+1. Salva una copia completa del sito vecchio e del suo database.
+2. Svuota la cartella principale del sito e carica **il contenuto** di `demo/` (non la cartella).
+3. Prova: `https://www.giudittateresa.com/delivery-food/la-gubana` deve portare alla scheda della Gubana.
+4. Search Console: invia `https://www.giudittateresa.com/sitemap.php`; dopo qualche giorno controlla
+   *Pagine* per eventuali errori 404.
+5. Analytics → Tempo reale: aprendo il sito e accettando i cookie deve comparire la tua visita.
+6. Aggiorna su iubenda la cookie policy (Google Analytics 4) e la privacy (Shopify, moduli, newsletter).
 
 ## Modificare prodotti, prezzi, zone
 

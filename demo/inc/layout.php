@@ -93,6 +93,7 @@ function page_start(string $title, string $desc, array $o = []): void {
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<?php if (current_page() === '404.php'): ?><base href="<?= e(site_url()) ?>/"><?php endif; // link corretti anche su indirizzi inesistenti in sottocartella ?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($full) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
@@ -112,7 +113,7 @@ function page_start(string $title, string $desc, array $o = []): void {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 <?= $lds ?>
 </head>
 <body<?= !empty($o['body']) ? ' ' . $o['body'] : '' ?>>
@@ -176,6 +177,7 @@ function page_end(): void {
           <li><a href="premi-e-stampa.php">Premi e stampa</a></li>
           <li><a href="condizioni-di-vendita.php">Spedizioni e condizioni</a></li>
           <li><a href="<?= e($BIZ['privacy']) ?>" rel="noopener">Privacy</a></li>
+          <li><a href="<?= e(COOKIE_POLICY) ?>" rel="noopener">Cookie</a><?php if (GA_ID !== '' && !DEMO): ?> · <a href="#" data-cookie-prefs>Preferenze cookie</a><?php endif; ?></li>
         </ul>
       </div>
       <div>
@@ -212,7 +214,36 @@ function page_end(): void {
   </div>
 </aside>
 <script>window.GT=<?= json_encode(cart_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
-<script src="assets/cart.js?v=5" defer></script>
+<?php if (GA_ID !== '' && !DEMO): ?>
+<div class="cookie-bar" id="cookie-bar" hidden role="dialog" aria-label="Cookie">
+  <p>Usiamo i cookie di Google Analytics per capire, in forma anonima, come viene usato il sito. Li attiviamo solo se sei d'accordo. <a href="<?= e(COOKIE_POLICY) ?>" rel="noopener">Cookie policy</a></p>
+  <div><button type="button" class="btn btn-ghost" data-consent="no">Rifiuta</button> <button type="button" class="btn" data-consent="yes">Accetta</button></div>
+</div>
+<script>
+(function () {
+  var ID = <?= json_encode(GA_ID) ?>, KEY = "gt_consent_v1", bar = document.getElementById("cookie-bar");
+  window.gtTrack = function () {};
+  function load() {
+    if (window.gtag) return;
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", ID);
+    window.gtTrack = function (n, p) { gtag("event", n, p || {}); };
+  }
+  function choice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} bar.hidden = true; if (v === "yes") load(); else if (window.gtag) location.reload(); }
+  var c = choice();
+  if (c === "yes") load(); else if (c !== "no") bar.hidden = false;
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-consent]"); if (b) { set(b.getAttribute("data-consent")); return; }
+    if (e.target.closest("[data-cookie-prefs]")) { e.preventDefault(); bar.hidden = false; }
+  });
+})();
+</script>
+<?php endif; ?>
+<script src="assets/cart.js?v=6" defer></script>
 </body>
 </html>
 <?php

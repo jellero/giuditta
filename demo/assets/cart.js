@@ -189,9 +189,11 @@
     if (p.local_only && delivery.mode === "ship") delivery.mode = DATA.local ? "local" : "pickup";
     var r = dl && dl.querySelector('input[value="' + delivery.mode + '"]'); if (r) r.checked = true;
     setQty(id, (cart[id] || 0) + (q || 1));
+    track("add_to_cart", { currency: "EUR", value: p.price_cents * (q || 1) / 100, items: [{ item_id: id, item_name: p.name, price: p.price_cents / 100, quantity: q || 1 }] });
     toast(p.name + " aggiunto al carrello");
     open();
   }
+  function track(name, params) { try { if (window.gtTrack) window.gtTrack(name, params); } catch (e) {} }
   function open() { document.documentElement.classList.add("cart-open"); drawer && drawer.setAttribute("aria-hidden", "false"); }
   function close() { document.documentElement.classList.remove("cart-open"); drawer && drawer.setAttribute("aria-hidden", "true"); }
 
@@ -258,7 +260,14 @@
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           // Il carrello passa a Shopify: lo svuotiamo qui così al ritorno non resta un ordine già pagato
-          if (res.ok && res.j.url) { cart = {}; save(); window.location.href = res.j.url; return; }
+          if (res.ok && res.j.url) {
+            track("begin_checkout", { currency: "EUR", value: subtotal() / 100, shipping_tier: delivery.mode,
+              items: Object.keys(cart).map(function (id) { return { item_id: id, item_name: byId[id].name, price: byId[id].price_cents / 100, quantity: cart[id] }; }) });
+            cart = {}; save();
+            // breve attesa perché Analytics riesca a inviare l'evento prima di lasciare la pagina
+            setTimeout(function () { window.location.href = res.j.url; }, window.gtag ? 300 : 0);
+            return;
+          }
           var se = new Error(res.j.error || ""); se.fromServer = true; throw se;
         })
         .catch(function (e) {

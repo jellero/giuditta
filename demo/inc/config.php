@@ -7,9 +7,18 @@ date_default_timezone_set('Europe/Rome');
 mb_internal_encoding('UTF-8');
 
 // --- Impostazioni del sito ---------------------------------------------------
-// DEMO = true: le pagine non vengono indicizzate da Google e compare la fascia "anteprima".
-// Quando il sito diventa quello ufficiale, mettere false.
-const DEMO = true;
+// DEMO: si decide da solo in base all'indirizzo, non va toccato al momento del cambio.
+// - demo.giudittateresa.com, localhost  -> anteprima: Google non indicizza, compare la fascia "Anteprima"
+// - www.giudittateresa.com              -> sito ufficiale: indicizzato
+$__host = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? 'localhost'));
+define('DEMO', $__host === 'localhost' || $__host === '127.0.0.1' || strpos($__host, 'demo.') === 0);
+unset($__host);
+
+// Google Analytics 4: ID di misurazione "G-..." (Analytics → Amministratore → Stream di dati).
+// Vuoto = Analytics spento. Attivo solo sul sito ufficiale (non sulla demo, per non sporcare i dati)
+// e solo dopo il consenso del visitatore al banner cookie.
+const GA_ID = 'G-BS7T1N8XSW'; // proprietà "giudittateresa.com - GA4"
+const COOKIE_POLICY = 'https://www.iubenda.com/privacy-policy/21456511/cookie-policy';
 const EMAIL_ORDINI = 'info@giudittateresa.com';   // riceve moduli e richieste
 
 // Pagamenti: il carrello del sito porta il cliente al checkout del negozio Shopify
