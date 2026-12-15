@@ -24,6 +24,7 @@ Options -Indexes
   ExpiresActive On
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
@@ -76,7 +77,7 @@ RewriteRule ^(blog|blog-categories|blog-tags|testimonial)/ /premi-e-stampa.php [
 
 # Contatti e privacy
 RewriteRule ^(contatti|node/17)/?$ /contatti.php [R=301,L,QSD]
-RewriteRule ^privacy-policy/?$ https://www.iubenda.com/privacy-policy/21456511 [R=301,L,QSD]
+RewriteRule ^privacy-policy/?$ /privacy.php [R=301,L,QSD]
 
 # Vecchia mappa del sito
 RewriteRule ^sitemap\.xml$ /sitemap.php [R=301,L,QSD]

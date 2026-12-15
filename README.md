@@ -72,7 +72,8 @@ Il giorno del cambio:
 4. Search Console: invia `https://www.giudittateresa.com/sitemap.php`; dopo qualche giorno controlla
    *Pagine* per eventuali errori 404.
 5. Analytics → Tempo reale: aprendo il sito e accettando i cookie deve comparire la tua visita.
-6. Aggiorna su iubenda la cookie policy (Google Analytics 4) e la privacy (Shopify, moduli, newsletter).
+6. Privacy e cookie sono pagine del sito (`privacy.php`, `cookie.php`), aggiornate a Shopify, moduli,
+   newsletter e Google Analytics: non serve più iubenda. Falle rileggere al consulente.
 
 ## Modificare prodotti, prezzi, zone
 
@@ -98,7 +99,7 @@ di Shopify: chi manomette il browser non può cambiarlo.
 - [ ] **Ingredienti, allergeni, conservazione** per ogni prodotto (Reg. UE 1169/2011).
 - [ ] **Zone, CAP, giorni, costi** della consegna in Friuli; giorni di ritiro; `closed_dates`.
 - [ ] Rileggere le promesse: spedizione lun–mer, biglietto a mano, offerta aziende e ristorazione.
-- [ ] Far verificare le condizioni di vendita al consulente; aggiornare l'informativa iubenda (Shopify, moduli, newsletter).
+- [ ] Far verificare le condizioni di vendita al consulente; far rileggere `privacy.php` e `cookie.php`.
 - [ ] Link Instagram in `inc/config.php`.
 
 ## Gestire ordini e richieste

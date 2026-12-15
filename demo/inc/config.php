@@ -18,7 +18,7 @@ unset($__host);
 // Vuoto = Analytics spento. Attivo solo sul sito ufficiale (non sulla demo, per non sporcare i dati)
 // e solo dopo il consenso del visitatore al banner cookie.
 const GA_ID = 'G-BS7T1N8XSW'; // proprietà "giudittateresa.com - GA4"
-const COOKIE_POLICY = 'https://www.iubenda.com/privacy-policy/21456511/cookie-policy';
+const COOKIE_POLICY = 'cookie.php';
 const EMAIL_ORDINI = 'info@giudittateresa.com';   // riceve moduli e richieste
 
 // Pagamenti: il carrello del sito porta il cliente al checkout del negozio Shopify
@@ -37,7 +37,7 @@ $BIZ = [
     'facebook' => 'https://www.facebook.com/gubanagiudittateresa/',
     'instagram' => '', // es. https://www.instagram.com/gubanagiudittateresa/
     'maps' => 'https://www.google.com/maps/search/?api=1&query=Giuditta+Teresa+Gubana+Azzida+San+Pietro+al+Natisone',
-    'privacy' => 'https://www.iubenda.com/privacy-policy/21456511',
+    'privacy' => 'privacy.php',
 ];
 
 // --- Catalogo ----------------------------------------------------------------

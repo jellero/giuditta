@@ -114,10 +114,8 @@ function page_start(string $title, string $desc, array $o = []): void {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b3521">
 <link rel="icon" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <?= $lds ?>
 </head>
 <body<?= !empty($o['body']) ? ' ' . $o['body'] : '' ?>>
@@ -197,6 +195,7 @@ function page_end(): void {
     <div class="footer-bottom">
       <span>© <?= date('Y') ?> Giuditta Teresa · P. IVA <?= e($BIZ['vat']) ?></span>
       <span>Pagamento sicuro con Shopify</span>
+      <span class="footer-credit">Sviluppo web: <a href="https://www.jdevpro.it/" rel="noopener" target="_blank">Jacopo Ellero — JDevPro</a></span>
     </div>
   </div>
 </footer>
@@ -220,7 +219,7 @@ function page_end(): void {
 <script>window.GT=<?= json_encode(cart_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
 <?php if (GA_ID !== '' && !DEMO): ?>
 <div class="cookie-bar" id="cookie-bar" hidden role="dialog" aria-label="Cookie">
-  <p>Usiamo i cookie di Google Analytics per capire, in forma anonima, come viene usato il sito. Li attiviamo solo se sei d'accordo. <a href="<?= e(COOKIE_POLICY) ?>" rel="noopener">Cookie policy</a></p>
+  <p>Usiamo i cookie di Google Analytics per capire, in forma anonima, come viene usato il sito. Li attiviamo solo se sei d'accordo. <a href="<?= e(COOKIE_POLICY) ?>">Cookie policy</a></p>
   <div><button type="button" class="btn btn-ghost" data-consent="no">Rifiuta</button> <button type="button" class="btn" data-consent="yes">Accetta</button></div>
 </div>
 <script>
@@ -237,9 +236,19 @@ function page_end(): void {
     window.gtTrack = function (n, p) { gtag("event", n, p || {}); };
   }
   function choice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} bar.hidden = true; if (v === "yes") load(); else if (window.gtag) location.reload(); }
+  function clearGa() {
+    // al rifiuto cancella i cookie di Analytics eventualmente già salvati
+    var host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (n.indexOf("_ga") === 0) ["", "." + host, host, location.hostname].forEach(function (d) {
+        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + (d ? "; domain=" + d : "");
+      });
+    });
+  }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} bar.hidden = true; if (v === "yes") load(); else { clearGa(); if (window.gtag) location.reload(); } }
   var c = choice();
-  if (c === "yes") load(); else if (c !== "no") bar.hidden = false;
+  if (c === "yes") load(); else if (c === "no") clearGa(); else bar.hidden = false;
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-consent]"); if (b) { set(b.getAttribute("data-consent")); return; }
     if (e.target.closest("[data-cookie-prefs]")) { e.preventDefault(); bar.hidden = false; }

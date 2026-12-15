@@ -327,3 +327,6 @@ p { margin: 0 0 1em; }
 .cookie-bar[hidden]{display:none}
 .cookie-bar p{margin:0;flex:1 1 20rem}
 .cookie-bar .btn{padding:.55rem 1.1rem}
+
+.footer-credit a { color: #fff; text-decoration: none; }
+.footer-credit a:hover { text-decoration: underline; }
