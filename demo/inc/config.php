@@ -12,9 +12,8 @@ mb_internal_encoding('UTF-8');
 const DEMO = true;
 const EMAIL_ORDINI = 'info@giudittateresa.com';   // riceve moduli e richieste
 
-// Chiave segreta Stripe: va in inc/segreti.php (vedi segreti.esempio.php), mai su GitHub.
-if (is_file(__DIR__ . '/segreti.php')) require __DIR__ . '/segreti.php';
-if (!defined('STRIPE_SECRET_KEY')) define('STRIPE_SECRET_KEY', getenv('STRIPE_SECRET_KEY') ?: '');
+// Pagamenti: il carrello del sito porta il cliente al checkout del negozio Shopify
+// giudittateresa.myshopify.com (impostazioni in inc/shopify.php).
 
 $BIZ = [
     'name' => 'Giuditta Teresa',
@@ -35,7 +34,6 @@ $BIZ = [
 // --- Catalogo ----------------------------------------------------------------
 $CAT = json_decode((string) file_get_contents(__DIR__ . '/catalog.json'), true);
 if (!is_array($CAT)) { http_response_code(500); exit('catalog.json non valido'); }
-$PRODUCTS = $CAT['products'];
 $SHIP = $CAT['shipping'];
 $LOCAL = !empty($CAT['local_delivery']['enabled']) ? $CAT['local_delivery'] : null;
 $PICKUP = !empty($CAT['pickup']['enabled']) ? $CAT['pickup'] : null;
@@ -80,3 +78,8 @@ function site_url(): string {
 function current_page(): string { return basename($_SERVER['SCRIPT_NAME'] ?? 'index.php'); }
 
 function tel(): string { global $BIZ; return 'tel:' . $BIZ['phone']; }
+
+// Prezzi e disponibilità vengono da Shopify (cache di 10 minuti in inc/dati/).
+require_once __DIR__ . '/shopify.php';
+shopify_apply($CAT);
+$PRODUCTS = $CAT['products'];

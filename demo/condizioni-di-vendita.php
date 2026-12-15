@@ -15,7 +15,7 @@ page_start('Spedizioni e condizioni di vendita', 'Spedizioni, consegna in Friuli
   <p>I prezzi sono in euro e comprensivi di IVA. Le spese di consegna sono indicate nel carrello prima del pagamento. Le immagini dei prodotti sono indicative: ogni dolce è fatto a mano e può differire leggermente nell'aspetto. Ingredienti e allergeni sono riportati nella scheda di ogni prodotto e sull'etichetta.</p>
 
   <h2>Ordine e pagamento</h2>
-  <p>Il contratto si conclude con la conferma del pagamento, effettuato su pagina sicura di Stripe Payments Europe Ltd. con carta, Apple Pay, Google Pay o PayPal. Riceverai la conferma via email. Non riceviamo né conserviamo i dati della tua carta.</p>
+  <p>Il contratto si conclude con la conferma del pagamento, effettuato sulla pagina di pagamento sicura del nostro negozio Shopify (giudittateresa.myshopify.com) con i metodi indicati in quella pagina. Riceverai la conferma via email. Non riceviamo né conserviamo i dati della tua carta.</p>
 
   <h2>Spedizione con corriere</h2>
   <ul>

@@ -1,22 +1,23 @@
 # Giuditta Teresa — sito e negozio online (PHP)
 
-Sito in **PHP semplice**, senza database e senza Shopify. Funziona su qualsiasi hosting
+Sito in **PHP semplice**, senza database. Funziona su qualsiasi hosting
 con PHP 7.4 o superiore (Aruba, Register, SiteGround…), anche dentro una sottocartella.
-I pagamenti passano da **Stripe Checkout**.
+Il carrello è quello del sito; il **pagamento avviene sul negozio Shopify esistente**
+(`giudittateresa.myshopify.com`): ordini, email ai clienti, pagamenti e fatture restano in Shopify.
 
 ```
 demo/                         ← tutto il sito: si carica così com'è sull'hosting
   index.php, shop.php, prodotto.php?p=…, consegna-in-friuli.php, ristorazione.php,
   aziende.php, la-nostra-storia.php, premi-e-stampa.php, contatti.php,
   condizioni-di-vendita.php, grazie.php, grazie-richiesta.php, 404.php, sitemap.php
-  checkout.php                ← crea il pagamento Stripe (ricalcola prezzi e consegna)
+  checkout.php                ← controlla carrello e consegna, crea il carrello Shopify
   invia.php                   ← riceve i moduli: email + copia in inc/dati/*.csv
   assets/                     ← style.css, cart.js
   img/                        ← fotografie
   inc/                        ← NON accessibile dal web (.htaccess)
     catalog.json              ← prodotti, prezzi, spedizione, zone   ← si modifica qui
     config.php                ← dati azienda, DEMO on/off, email che riceve i moduli
-    segreti.esempio.php       ← modello per la chiave Stripe
+    shopify.php               ← collegamento a Shopify (dominio e token pubblico Storefront)
     order.php, layout.php, content.php
 ```
 
@@ -28,18 +29,27 @@ demo/                         ← tutto il sito: si carica così com'è sull'hos
 3. In modalità demo (`DEMO = true` in `inc/config.php`) le pagine non vengono indicizzate da
    Google e in alto compare la fascia "Anteprima".
 
-Senza chiave Stripe tutto funziona tranne il pagamento, che mostra "Demo: pagamento non collegato".
+## 2. Shopify: cosa deve essere attivo
 
-## 2. Collegare Stripe
+Il sito legge da Shopify **prezzi e disponibilità** (ogni 10 minuti) e, al momento di pagare,
+crea un carrello Shopify e porta il cliente al checkout di Shopify.
 
-1. Crea l'account su stripe.com (dati aziendali, IBAN).
-2. *Impostazioni → Metodi di pagamento*: attiva Carte, Apple Pay, Google Pay, **PayPal**, Klarna.
-3. *Impostazioni → Email clienti*: ricevuta per i pagamenti riusciti.
-   *Notifiche*: email a ogni pagamento (avviso di nuovo ordine). App Stripe sul telefono.
-4. Copia `inc/segreti.esempio.php` come **`inc/segreti.php`** e incolla la chiave `sk_test_…`.
-   Caricalo via FTP: **non va mai su GitHub** (è già escluso).
-5. Prova un ordine con la carta `4242 4242 4242 4242` (data futura, CVC qualsiasi).
-6. Quando tutto è pronto, sostituisci con la chiave `sk_live_…`.
+1. **Togliere la password del negozio**: Shopify → *Negozio online → Preferenze →
+   Protezione con password* → disattivare. Finché c'è la password ("Prossimamente")
+   il cliente che va a pagare finisce sulla pagina della password e non può comprare
+   (succede anche con i pulsanti "Acquista" del sito vecchio).
+2. Ogni prodotto venduto deve essere **attivo e pubblicato** sul canale *Buy Button* (o *Headless*).
+   Un prodotto esaurito o non pubblicato sparisce dal carrello del sito da solo.
+3. **Spedizioni** (*Impostazioni → Spedizione e consegna*), allineate a quanto il sito mostra nel carrello:
+   - Corriere Italia: 12,00 €, gratis sopra 120,00 €;
+   - **Consegna locale** attiva per i CAP delle zone in `catalog.json`: 5,00 €, gratis sopra 40,00 €;
+   - **Ritiro in negozio** attivo presso il laboratorio di Azzida.
+   Se consegna locale e ritiro non sono attivi, Shopify fa pagare il corriere anche a chi li ha scelti.
+4. Tipo di consegna, giorno, CAP e zona scelti nel sito arrivano nell'ordine Shopify come
+   **attributi** e **nota** dell'ordine (li vedi nel dettaglio dell'ordine).
+
+Un prodotto si collega a Shopify con il campo `shopify_variant` in `catalog.json`
+(il numero finale dell'ID variante). Senza quel campo il prodotto non è acquistabile online.
 
 ## 3. Quando la demo diventa il sito ufficiale
 
@@ -69,27 +79,30 @@ Nessuna compilazione: la modifica è subito online.
 - `local_delivery.zones`: CAP e giorni (0 = domenica … 6 = sabato).
 - `closed_dates`: festivi e ferie.
 
-Il prezzo pagato è **sempre** quello di `catalog.json`, ricalcolato da `checkout.php`:
-chi manomette il browser non può cambiarlo.
+Il **prezzo** dei prodotti collegati a Shopify si cambia **in Shopify**: il sito lo legge da lì
+(il valore in `catalog.json` serve solo se Shopify non risponde). Il cliente paga sempre il prezzo
+di Shopify: chi manomette il browser non può cambiarlo.
 
 ## Prima di andare online (obbligatorio)
 
-- [ ] **Prezzi da confermare**: Gubana 850 g, Strucchi 300 g e 200 g, Mandorlini (`_verificare_prezzo`).
+- [ ] **Togliere la password** del negozio Shopify e impostare consegna locale e ritiro (vedi sezione 2).
+- [ ] **Strucchi 300 g** non c'è su Shopify: crearlo e mettere la variante in `catalog.json`, oppure lasciarlo fuori.
+- [ ] Testi della **Cucciola** (nuova su Shopify) da rileggere.
 - [ ] **Prezzi da inserire**: Tronco, Mini Gubana, Focaccia, Torta Silvana (finché mancano: "su prenotazione").
 - [ ] **Ingredienti, allergeni, conservazione** per ogni prodotto (Reg. UE 1169/2011).
 - [ ] **Zone, CAP, giorni, costi** della consegna in Friuli; giorni di ritiro; `closed_dates`.
 - [ ] Rileggere le promesse: spedizione lun–mer, biglietto a mano, offerta aziende e ristorazione.
-- [ ] Far verificare le condizioni di vendita al consulente; aggiornare l'informativa iubenda (Stripe, moduli, newsletter).
+- [ ] Far verificare le condizioni di vendita al consulente; aggiornare l'informativa iubenda (Shopify, moduli, newsletter).
 - [ ] Link Instagram in `inc/config.php`.
 
 ## Gestire ordini e richieste
 
-- **Ordini**: pannello o app Stripe → *Pagamenti*. Per ogni ordine: prodotti, indirizzo, telefono,
-  biglietto d'auguri, note e, nei *metadati*, tipo di consegna, data, CAP e zona.
+- **Ordini**: pannello o app Shopify → *Ordini*. Per ogni ordine: prodotti, indirizzo, telefono
+  e, nelle *note/attributi*, tipo di consegna, giorno, CAP e zona scelti nel sito.
 - **Moduli** (ristorazione, aziende, contatti, newsletter): arrivano per email a `EMAIL_ORDINI`
   e sono sempre salvati anche in `inc/dati/*.csv` (scaricabili via FTP, si aprono con Excel).
   Se le email non arrivano, chiedi all'hosting di abilitare la funzione `mail()` di PHP.
-- **Codici sconto per i social**: Stripe → *Catalogo prodotti → Coupon* → codice promozionale.
+- **Codici sconto per i social**: Shopify → *Sconti* → codice (il cliente lo inserisce nel checkout).
 
 ## Provare sul proprio PC
 

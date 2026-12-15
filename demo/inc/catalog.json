@@ -98,7 +98,7 @@
       "subtitle": "La Gubanza grande",
       "weight": "1000 g",
       "pack": "Carta o scatola",
-      "price_cents": 2400,
+      "price_cents": 2500,
       "image": "gubana-1000.jpg",
       "available": true,
       "featured": true,
@@ -108,7 +108,8 @@
       "serve": "Tradizione vuole che si gusti a fette, bagnata con un goccio di grappa o slivovitz. Perfetta anche leggermente intiepidita.",
       "ingredients": "",
       "allergens": "",
-      "shelf": ""
+      "shelf": "",
+      "shopify_variant": "15195340439650"
     },
     {
       "id": "gubana-850",
@@ -116,8 +117,7 @@
       "subtitle": "La Gubanza classica",
       "weight": "850 g",
       "pack": "Carta",
-      "price_cents": 2000,
-      "_verificare_prezzo": true,
+      "price_cents": 2500,
       "image": "gubana-850.jpg",
       "available": true,
       "featured": true,
@@ -126,7 +126,8 @@
       "serve": "A fette, con un goccio di grappa o slivovitz, oppure al naturale con il caffè.",
       "ingredients": "",
       "allergens": "",
-      "shelf": ""
+      "shelf": "",
+      "shopify_variant": "15195679555682"
     },
     {
       "id": "cuor-di-gubana",
@@ -142,7 +143,8 @@
       "serve": "Ideale con il tè del pomeriggio o a fine pasto con un distillato.",
       "ingredients": "",
       "allergens": "",
-      "shelf": ""
+      "shelf": "",
+      "shopify_variant": "15245495107682"
     },
     {
       "id": "gemme-di-gubana",
@@ -158,7 +160,25 @@
       "serve": "Con il caffè, il tè o un bicchiere di vino dolce.",
       "ingredients": "",
       "allergens": "",
-      "shelf": ""
+      "shelf": "",
+      "shopify_variant": "15245796507746"
+    },
+    {
+      "id": "cucciola-250",
+      "name": "Cucciola",
+      "weight": "250 g",
+      "pack": "Confezione",
+      "price_cents": 1150,
+      "image": "cucciola.jpg",
+      "available": true,
+      "short": "La gubana in formato piccolo: tutto il ripieno della ricetta di famiglia in 250 grammi.",
+      "description": "La Cucciola è la nostra gubana più piccola, fatta con la stessa pasta e lo stesso ripieno di noci, uvetta e pinoli della Gubana grande. Perfetta come regalo, per assaggiarla la prima volta o per una persona sola.",
+      "serve": "Leggermente intiepidita, a fette, con un goccio di grappa o slivovitz come vuole la tradizione.",
+      "ingredients": "",
+      "allergens": "",
+      "shelf": "",
+      "shopify_variant": "54489879052613",
+      "_verificare_testi": "Testo scritto da noi: controllare descrizione e ingredienti"
     },
     {
       "id": "strucchi-300",
@@ -166,24 +186,23 @@
       "weight": "300 g",
       "pack": "Scatola",
       "price_cents": 1200,
-      "_verificare_prezzo": true,
       "image": "strucchi-scatola.jpg",
-      "available": true,
+      "available": false,
       "featured": true,
       "short": "I fagottini tipici delle Valli del Natisone, con il ripieno della Gubana.",
       "description": "Gli Strucchi sono piccoli fagottini di pasta che racchiudono il ripieno della Gubana, poi fritti e spolverati di zucchero. Un dolce antico delle Valli del Natisone, che nel nostro laboratorio prepariamo ancora a mano, uno a uno.",
       "serve": "Da soli, come pasticcino, o in un vassoio per le feste.",
       "ingredients": "",
       "allergens": "",
-      "shelf": ""
+      "shelf": "",
+      "_nota": "Non presente su Shopify: non acquistabile online"
     },
     {
       "id": "strucchi-200",
       "name": "Strucchi",
       "weight": "200 g",
       "pack": "Sacchetto",
-      "price_cents": 800,
-      "_verificare_prezzo": true,
+      "price_cents": 1300,
       "image": "strucchi-sacchetto.jpg",
       "available": true,
       "featured": false,
@@ -192,15 +211,15 @@
       "serve": "Come pasticcino, con il caffè.",
       "ingredients": "",
       "allergens": "",
-      "shelf": ""
+      "shelf": "",
+      "shopify_variant": "15245638500450"
     },
     {
       "id": "mandorlini-250",
       "name": "Mandorlini",
       "weight": "250 g",
       "pack": "Sacchetto",
-      "price_cents": 800,
-      "_verificare_prezzo": true,
+      "price_cents": 1200,
       "image": "mandorlini.jpg",
       "available": true,
       "featured": false,
@@ -209,7 +228,8 @@
       "serve": "Con il tè o con un vino dolce.",
       "ingredients": "",
       "allergens": "",
-      "shelf": ""
+      "shelf": "",
+      "shopify_variant": "15245743489122"
     },
     {
       "id": "colombana-850",
@@ -228,7 +248,8 @@
       "serve": "A fette, al naturale, per la colazione di Pasqua o a fine pasto.",
       "ingredients": "",
       "allergens": "",
-      "shelf": ""
+      "shelf": "",
+      "shopify_variant": "15245851263074"
     },
     {
       "id": "tronco-di-gubana",
@@ -236,7 +257,6 @@
       "weight": "",
       "pack": "Fresco",
       "price_cents": null,
-      "_verificare_prezzo": true,
       "image": "tronco.jpg",
       "available": false,
       "local_only": true,
@@ -254,7 +274,6 @@
       "weight": "",
       "pack": "Fresco",
       "price_cents": null,
-      "_verificare_prezzo": true,
       "image": "mini-gubana.jpg",
       "available": false,
       "local_only": true,
@@ -272,7 +291,6 @@
       "weight": "",
       "pack": "Fresco",
       "price_cents": null,
-      "_verificare_prezzo": true,
       "image": "focaccia.jpg",
       "available": false,
       "local_only": true,
@@ -290,7 +308,6 @@
       "weight": "",
       "pack": "Fresco",
       "price_cents": null,
-      "_verificare_prezzo": true,
       "image": "torta-silvana.jpg",
       "available": false,
       "local_only": true,

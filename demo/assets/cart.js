@@ -235,7 +235,7 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 
-  // ---- Checkout → Stripe ----
+  // ---- Checkout → Shopify ----
   var payBtn = document.getElementById("checkout-btn");
   if (payBtn) {
     payBtn.addEventListener("click", function () {
@@ -256,7 +256,8 @@
       })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
-          if (res.ok && res.j.url) { window.location.href = res.j.url; return; }
+          // Il carrello passa a Shopify: lo svuotiamo qui così al ritorno non resta un ordine già pagato
+          if (res.ok && res.j.url) { cart = {}; save(); window.location.href = res.j.url; return; }
           var se = new Error(res.j.error || ""); se.fromServer = true; throw se;
         })
         .catch(function (e) {

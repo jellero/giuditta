@@ -28,7 +28,7 @@ function faq(): array {
         $f[] = ['Posso ritirare in laboratorio?', 'Certo: scegli "Ritiro in laboratorio" nel carrello e il giorno che preferisci. Ti aspettiamo ad Azzida, in Via Algida 43.'];
     }
     $f[] = ['Come si conserva la Gubana?', "In un luogo fresco e asciutto, lontano da fonti di calore, nella sua confezione. La data di scadenza è riportata sull'etichetta."];
-    $f[] = ['Come posso pagare?', 'Con carta di credito o debito, Apple Pay, Google Pay e PayPal, su pagina sicura Stripe. Non vediamo né conserviamo i dati della tua carta.'];
+    $f[] = ['Come posso pagare?', 'Con carta di credito o debito e gli altri metodi proposti nella pagina di pagamento sicura del nostro negozio Shopify. Non vediamo né conserviamo i dati della tua carta.'];
     $f[] = ['Serve la fattura?', 'Durante il pagamento puoi inserire la Partita IVA e i dati di fatturazione. Per ordini aziendali consulta la pagina dedicata alle aziende.'];
     return $f;
 }

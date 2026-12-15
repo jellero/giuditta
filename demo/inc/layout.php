@@ -117,7 +117,7 @@ function page_start(string $title, string $desc, array $o = []): void {
 </head>
 <body<?= !empty($o['body']) ? ' ' . $o['body'] : '' ?>>
 <a class="skip" href="#main">Vai al contenuto</a>
-<?php if (DEMO): ?><div class="demo-bar">Anteprima del nuovo sito · i pagamenti sono in modalità di prova</div>
+<?php if (DEMO): ?><div class="demo-bar">Anteprima del nuovo sito · il pagamento avviene sul nostro negozio Shopify</div>
 <?php endif; ?>
 <div class="topbar"><?= $topbar ?></div>
 <header class="header">
@@ -190,7 +190,7 @@ function page_end(): void {
     </div>
     <div class="footer-bottom">
       <span>© <?= date('Y') ?> Giuditta Teresa · P. IVA <?= e($BIZ['vat']) ?></span>
-      <span>Pagamenti sicuri con Stripe</span>
+      <span>Pagamento sicuro con Shopify</span>
     </div>
   </div>
 </footer>
@@ -208,11 +208,11 @@ function page_end(): void {
     <label class="terms"><input type="checkbox" id="accept-terms"> <span>Ho letto e accetto le <a href="condizioni-di-vendita.php" target="_blank">condizioni di vendita</a>.</span></label>
     <button class="btn btn-block" id="checkout-btn">Vai al pagamento sicuro</button>
     <div class="cart-error" role="alert"></div>
-    <div class="pay-icons"><span>Carta</span><span>Apple Pay</span><span>Google Pay</span><span>PayPal</span></div>
+    <div class="pay-icons"><span>Pagamento sicuro su Shopify</span></div>
   </div>
 </aside>
 <script>window.GT=<?= json_encode(cart_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
-<script src="assets/cart.js?v=3" defer></script>
+<script src="assets/cart.js?v=4" defer></script>
 </body>
 </html>
 <?php
