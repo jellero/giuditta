@@ -4,7 +4,7 @@ require __DIR__ . '/inc/layout.php';
 
 $featured = array_slice(array_values(array_filter($PRODUCTS, function ($p) { return !empty($p['featured']) && sellable($p); })), 0, 4);
 
-page_start('Gubana artigianale delle Valli del Natisone dal 1981 | Giuditta Teresa',
+page_start('Gubana artigianale delle Valli del Natisone | Giuditta Teresa',
     'Gubana, Strucchi e Colombana fatti a mano ad Azzida, Valli del Natisone, dal 1981. Primo premio al Gubana Day. Spedizione in tutta Italia e consegna diretta in Friuli.',
     ['ld' => [faq_ld()]]);
 ?>

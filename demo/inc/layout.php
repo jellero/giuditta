@@ -45,6 +45,8 @@ function org_ld(): array {
             'addressLocality' => $BIZ['city'], 'addressRegion' => $BIZ['prov'], 'addressCountry' => 'IT'],
         'areaServed' => [['@type' => 'Country', 'name' => 'Italia'], ['@type' => 'AdministrativeArea', 'name' => 'Friuli Venezia Giulia']],
         'sameAs' => array_values(array_filter([$BIZ['facebook'], $BIZ['instagram']])),
+        'hasMap' => $BIZ['maps'],
+        'award' => ['Primo premio al Gubana Day 2016', 'Vincitore del Gubana Day 2012'],
     ];
 }
 
@@ -83,6 +85,8 @@ function page_start(string $title, string $desc, array $o = []): void {
     $full = mb_strpos($title, 'Giuditta Teresa') !== false ? $title : $title . ' | Giuditta Teresa';
     $image = $site . '/img/' . ($o['image'] ?? 'hero.jpg');
     $noindex = DEMO || !empty($o['noindex']);
+    // Google mostra circa 155 caratteri: tagliamo a fine parola
+    if (mb_strlen($desc) > 158) $desc = rtrim(mb_substr($desc, 0, mb_strrpos(mb_substr($desc, 0, 155), ' ')), ' ,.;:·—-') . '…';
     $lds = ld(org_ld());
     foreach ($o['ld'] ?? [] as $x) $lds .= ld($x);
     $topbar = $LOCAL

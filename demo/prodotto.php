@@ -36,7 +36,16 @@ $prodLd = [
     'offers' => ['@type' => 'Offer', 'url' => $site . '/' . product_url($p), 'priceCurrency' => 'EUR',
         'price' => number_format($p['price_cents'] / 100, 2, '.', ''),
         'availability' => sellable($p) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-        'itemCondition' => 'https://schema.org/NewCondition'],
+        'itemCondition' => 'https://schema.org/NewCondition',
+        // Per Google Shopping / risultati prodotto: spedizione e resi (alimenti deperibili: recesso escluso)
+        'shippingDetails' => ['@type' => 'OfferShippingDetails',
+            'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => number_format($SHIP['flat_cents'] / 100, 2, '.', ''), 'currency' => 'EUR'],
+            'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => 'IT'],
+            'deliveryTime' => ['@type' => 'ShippingDeliveryTime',
+                'handlingTime' => ['@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 2, 'unitCode' => 'DAY'],
+                'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => (int) $SHIP['days_min'], 'maxValue' => (int) $SHIP['days_max'], 'unitCode' => 'DAY']]],
+        'hasMerchantReturnPolicy' => ['@type' => 'MerchantReturnPolicy', 'applicableCountry' => 'IT',
+            'returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted']],
 ];
 $crumbs = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
     ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $site . '/'],
