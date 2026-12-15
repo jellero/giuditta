@@ -102,7 +102,7 @@ function price_cart(array $cat, $items, array $delivery = ['mode' => 'ship'], ?D
             }
         }
         $s = $cat['shipping'];
-        $shipping = $subtotal >= $s['free_over_cents'] ? 0 : $s['flat_cents'];
+        $shipping = !empty($s['free_over_cents']) && $subtotal >= $s['free_over_cents'] ? 0 : $s['flat_cents'];
         $info = ['mode' => 'ship'];
     } elseif ($mode === 'local') {
         $ld = $cat['local_delivery'] ?? null;
@@ -113,7 +113,7 @@ function price_cart(array $cat, $items, array $delivery = ['mode' => 'ship'], ?D
         if (!is_bookable($cat, $date, ['days' => $zone['days'], 'lead_days' => $ld['lead_days'], 'max_days' => $ld['max_days']], $now)) {
             throw new OrderError("La data di consegna scelta non è più disponibile. Scegline un'altra.");
         }
-        $shipping = $subtotal >= $ld['free_over_cents'] ? 0 : $ld['fee_cents'];
+        $shipping = !empty($ld['free_over_cents']) && $subtotal >= $ld['free_over_cents'] ? 0 : $ld['fee_cents'];
         $info = ['mode' => 'local', 'cap' => (string) $delivery['cap'], 'zone' => $zone, 'date' => $date];
     } elseif ($mode === 'pickup') {
         $pk = $cat['pickup'] ?? null;

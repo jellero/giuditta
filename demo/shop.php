@@ -18,7 +18,7 @@ page_start('Acquista Gubana online',
 <section class="page-hero"><div class="wrap">
   <span class="eyebrow">Shop</span>
   <h1>I nostri dolci</h1>
-  <p class="lead narrow">Tutto quello che esce dal nostro forno, preparato a mano. In tutta Italia con corriere, gratis sopra i <?= intdiv($SHIP['free_over_cents'], 100) ?> €<?php if ($LOCAL): ?>; in Friuli te li portiamo noi, gratis sopra i <?= intdiv($LOCAL['free_over_cents'], 100) ?> €<?php endif; ?>.</p>
+  <p class="lead narrow">Tutto quello che esce dal nostro forno, preparato a mano. In tutta Italia con corriere a <?= eur($SHIP['flat_cents']) ?><?= free_text($SHIP['free_over_cents']) ?><?php if ($LOCAL): ?>; in Friuli te li portiamo noi a <?= eur($LOCAL['fee_cents']) ?><?= free_text($LOCAL['free_over_cents']) ?><?php endif; ?>.</p>
 </div></section>
 <section style="padding-bottom:80px"><div class="wrap">
   <div class="grid"><?= cards(national(), 'h2') ?></div>

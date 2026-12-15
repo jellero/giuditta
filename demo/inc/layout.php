@@ -87,7 +87,7 @@ function page_start(string $title, string $desc, array $o = []): void {
     foreach ($o['ld'] ?? [] as $x) $lds .= ld($x);
     $topbar = $LOCAL
         ? '<a href="consegna-in-friuli.php"><strong>Novità:</strong> in Friuli te la portiamo noi, su prenotazione →</a>'
-        : 'Spedizione <strong>gratuita</strong> sopra i ' . intdiv($SHIP['free_over_cents'], 100) . ' € · Fatta a mano ad Azzida, Valli del Natisone';
+        : 'Spediamo in tutta Italia · Fatta a mano ad Azzida, Valli del Natisone';
     ?>
 <!doctype html>
 <html lang="it">
@@ -212,7 +212,7 @@ function page_end(): void {
   </div>
 </aside>
 <script>window.GT=<?= json_encode(cart_data(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
-<script src="assets/cart.js?v=4" defer></script>
+<script src="assets/cart.js?v=5" defer></script>
 </body>
 </html>
 <?php

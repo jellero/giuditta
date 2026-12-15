@@ -20,7 +20,7 @@ page_start('Spedizioni e condizioni di vendita', 'Spedizioni, consegna in Friuli
   <h2>Spedizione con corriere</h2>
   <ul>
     <li>Spediamo in Italia, San Marino e Città del Vaticano con corriere espresso.</li>
-    <li>Costo: <?= eur($SHIP['flat_cents']) ?> per ordine, gratuita per ordini da <?= eur($SHIP['free_over_cents']) ?> in su.</li>
+    <li>Costo: <?= eur($SHIP['flat_cents']) ?> per ordine<?= free_text($SHIP['free_over_cents'], ', gratuita per ordini da ') ?><?= $SHIP['free_over_cents'] ? ' in su' : '' ?>.</li>
     <li>Spediamo dal lunedì al mercoledì per evitare soste nel fine settimana. Consegna di solito in <?= (int) $SHIP['days_min'] ?>–<?= (int) $SHIP['days_max'] ?> giorni lavorativi dalla spedizione.</li>
     <li>Nei periodi di Natale e Pasqua i tempi possono allungarsi: ti consigliamo di ordinare con anticipo.</li>
   </ul>
@@ -29,7 +29,7 @@ page_start('Spedizioni e condizioni di vendita', 'Spedizioni, consegna in Friuli
   <h2>Consegna diretta in Friuli</h2>
   <ul>
     <li>Nelle zone indicate nella pagina <a href="consegna-in-friuli.php">Consegna in Friuli</a> consegniamo personalmente, su prenotazione, nel giorno scelto al momento dell'ordine.</li>
-    <li>Costo: <?= eur($LOCAL['fee_cents']) ?> per consegna, gratuita per ordini da <?= eur($LOCAL['free_over_cents']) ?> in su. Prenotazione con almeno <?= (int) $LOCAL['lead_days'] ?> giorni di anticipo.</li>
+    <li>Costo: <?= eur($LOCAL['fee_cents']) ?> per consegna<?= free_text($LOCAL['free_over_cents'], ', gratuita per ordini da ') ?><?= $LOCAL['free_over_cents'] ? ' in su' : '' ?>. Prenotazione con almeno <?= (int) $LOCAL['lead_days'] ?> giorni di anticipo.</li>
     <li>L'indirizzo di consegna deve corrispondere al CAP indicato nel carrello. Il giorno della consegna ti contattiamo per concordare l'orario; se non sei raggiungibile, concordiamo una nuova data.</li>
     <li>I dolci freschi contrassegnati "Solo in Friuli" sono disponibili esclusivamente con consegna diretta o ritiro.</li>
   </ul>

@@ -29,7 +29,7 @@ page_start('Gubana artigianale delle Valli del Natisone dal 1981 | Giuditta Tere
     <?php if ($LOCAL): ?>
     <li><?= ICON['truck'] ?><span><b>In Friuli consegniamo noi</b>su prenotazione</span></li>
     <?php else: ?>
-    <li><?= ICON['truck'] ?><span><b>Spedizione gratuita</b>sopra i <?= intdiv($SHIP['free_over_cents'], 100) ?> €</span></li>
+    <li><?= ICON['truck'] ?><span><b>Spediamo in tutta Italia</b><?= eur($SHIP['flat_cents']) ?> a ordine</span></li>
     <?php endif; ?>
   </ul>
 </section>
@@ -80,7 +80,7 @@ page_start('Gubana artigianale delle Valli del Natisone dal 1981 | Giuditta Tere
       <span class="pill">Novità</span>
       <h2>In Friuli te la portiamo noi</h2>
       <p class="lead">Da oggi consegniamo personalmente, su prenotazione, a casa tua o in ufficio. Niente corriere: dal nostro forno alla tua tavola.</p>
-      <p><?= eur($LOCAL['fee_cents']) ?> a consegna, gratis sopra <?= eur($LOCAL['free_over_cents']) ?>. E in più i dolci freschi che non spediamo.</p>
+      <p><?= eur($LOCAL['fee_cents']) ?> a consegna<?= free_text($LOCAL['free_over_cents']) ?>. E in più i dolci freschi che non spediamo.</p>
       <?= cap_checker('cap-home') ?>
     </div>
     <img src="img/focaccia.jpg" alt="Focaccia Giuditta Teresa fresca di forno" width="855" height="570" loading="lazy">

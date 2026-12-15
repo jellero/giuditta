@@ -17,12 +17,12 @@ function faq(): array {
     global $SHIP, $LOCAL, $PICKUP;
     $f = [
         ['Dove spedite?', 'In tutta Italia, compresi San Marino e Città del Vaticano, con corriere espresso. La consegna richiede di solito ' . $SHIP['days_min'] . '–' . $SHIP['days_max'] . " giorni lavorativi dalla spedizione. Per l'estero scrivici: valutiamo ogni richiesta."],
-        ['Quanto costa la spedizione?', intdiv($SHIP['flat_cents'], 100) . ' € per ordine, gratuita sopra i ' . intdiv($SHIP['free_over_cents'], 100) . ' €.'],
+        ['Quanto costa la spedizione?', eur($SHIP['flat_cents']) . ' per ordine' . free_text($SHIP['free_over_cents'], ', gratuita sopra ') . '.'],
         ['Quando spedite?', 'Spediamo dal lunedì al mercoledì, così i dolci non restano fermi in magazzino nel fine settimana e arrivano freschi come escono dal nostro forno.'],
         ['Posso mandarla in regalo con un biglietto?', "Sì. Durante il pagamento puoi indicare un indirizzo di consegna diverso dal tuo e scrivere il testo del biglietto d'auguri: lo scriviamo a mano e lo mettiamo nel pacco."],
     ];
     if ($LOCAL) {
-        $f[] = ['Consegnate voi a domicilio?', 'Sì, in Friuli te la portiamo noi, su prenotazione: ' . intdiv($LOCAL['fee_cents'], 100) . ' € a consegna, gratuita sopra i ' . intdiv($LOCAL['free_over_cents'], 100) . ' €. Inserisci il CAP nel carrello e scegli il giorno: consegniamo a giri fissi, con almeno ' . $LOCAL['lead_days'] . ' giorni di preavviso.'];
+        $f[] = ['Consegnate voi a domicilio?', 'Sì, in Friuli te la portiamo noi, su prenotazione: ' . eur($LOCAL['fee_cents']) . ' a consegna' . free_text($LOCAL['free_over_cents'], ', gratuita sopra ') . '. Inserisci il CAP nel carrello e scegli il giorno: consegniamo a giri fissi, con almeno ' . $LOCAL['lead_days'] . ' giorni di preavviso.'];
     }
     if ($PICKUP) {
         $f[] = ['Posso ritirare in laboratorio?', 'Certo: scegli "Ritiro in laboratorio" nel carrello e il giorno che preferisci. Ti aspettiamo ad Azzida, in Via Algida 43.'];

@@ -46,6 +46,9 @@ function e($s): string { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8
 
 function eur(int $cents): string { return number_format($cents / 100, 2, ',', '.') . ' €'; }
 
+/** " · gratis sopra X" se c'è una soglia di gratuità, altrimenti niente. */
+function free_text(?int $cents, string $pre = ', gratis sopra '): string { return $cents ? $pre . eur($cents) : ''; }
+
 function has_price(array $p): bool { return isset($p['price_cents']) && is_int($p['price_cents']); }
 
 function sellable(array $p): bool { return !empty($p['available']) && has_price($p); }

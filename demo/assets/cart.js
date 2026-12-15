@@ -56,8 +56,8 @@
   function shippingCost() {
     var sub = subtotal();
     if (delivery.mode === "pickup") return 0;
-    if (delivery.mode === "local") return sub >= DATA.local.free_over_cents ? 0 : DATA.local.fee_cents;
-    return sub >= DATA.shipping.free_over_cents ? 0 : DATA.shipping.flat_cents;
+    if (delivery.mode === "local") return DATA.local.free_over_cents && sub >= DATA.local.free_over_cents ? 0 : DATA.local.fee_cents;
+    return DATA.shipping.free_over_cents && sub >= DATA.shipping.free_over_cents ? 0 : DATA.shipping.flat_cents;
   }
 
   var drawer = document.getElementById("cart");
@@ -70,9 +70,9 @@
     if (!dl) return;
     var s = DATA.shipping, ld = DATA.local, pk = DATA.pickup;
     var h = '<fieldset><legend>Come vuoi ricevere i tuoi dolci?</legend>';
-    h += '<label class="dl-opt"><input type="radio" name="dl" value="ship"><span><b>Corriere in tutta Italia</b><small>' + eur(s.flat_cents) + ' · gratis sopra ' + eur(s.free_over_cents) + '</small></span></label>';
+    h += '<label class="dl-opt"><input type="radio" name="dl" value="ship"><span><b>Corriere in tutta Italia</b><small>' + eur(s.flat_cents) + (s.free_over_cents ? ' · gratis sopra ' + eur(s.free_over_cents) : '') + '</small></span></label>';
     if (ld) {
-      h += '<label class="dl-opt"><input type="radio" name="dl" value="local"><span><b>Consegna in Friuli: te la portiamo noi</b><small>' + eur(ld.fee_cents) + ' · gratis sopra ' + eur(ld.free_over_cents) + ' · su prenotazione</small></span></label>' +
+      h += '<label class="dl-opt"><input type="radio" name="dl" value="local"><span><b>Consegna in Friuli: te la portiamo noi</b><small>' + eur(ld.fee_cents) + (ld.free_over_cents ? ' · gratis sopra ' + eur(ld.free_over_cents) : '') + ' · su prenotazione</small></span></label>' +
         '<div class="dl-panel" data-for="local"><label class="sr" for="dl-cap">CAP di consegna</label>' +
         '<input id="dl-cap" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="Il tuo CAP">' +
         '<div class="dl-zone small"></div><select class="dl-date" id="dl-date-local" aria-label="Giorno di consegna"></select></div>';
@@ -162,7 +162,8 @@
     var sub = subtotal(), ship = shippingCost();
     var bar = foot.querySelector(".ship-bar");
     var thr = delivery.mode === "local" ? DATA.local.free_over_cents : delivery.mode === "ship" ? DATA.shipping.free_over_cents : 0;
-    if (!thr) { bar.innerHTML = "<b>Ritiro gratuito</b> nel nostro laboratorio"; }
+    if (delivery.mode === "pickup") { bar.innerHTML = "<b>Ritiro gratuito</b> nel nostro laboratorio"; }
+    else if (!thr) { bar.innerHTML = ""; }
     else {
       var missing = thr - sub, pct = Math.min(100, Math.round(sub / thr * 100));
       bar.innerHTML = (missing > 0 ? "Ti mancano <b>" + eur(missing) + "</b> per la consegna gratuita" : "<b>Consegna gratuita</b> inclusa") +

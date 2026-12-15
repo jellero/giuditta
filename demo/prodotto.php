@@ -14,11 +14,11 @@ $others = array_slice(array_values(array_filter($PRODUCTS, function ($o) use ($p
 if (!empty($p['local_only'])) {
     $notes = ['Dolce fresco: solo consegna diretta in Friuli o ritiro in laboratorio'];
 } else {
-    $notes = ['Corriere in tutta Italia ' . eur($SHIP['flat_cents']) . ', gratis sopra ' . eur($SHIP['free_over_cents']),
+    $notes = ['Corriere in tutta Italia ' . eur($SHIP['flat_cents']) . free_text($SHIP['free_over_cents']),
               'Spediamo dal lunedì al mercoledì, per farla arrivare fresca'];
 }
 if (!empty($p['seasonal'])) array_unshift($notes, 'Dolce di stagione: ' . $p['seasonal']);
-if ($LOCAL) $notes[] = 'In Friuli te la portiamo noi: ' . eur($LOCAL['fee_cents']) . ', gratis sopra ' . eur($LOCAL['free_over_cents']);
+if ($LOCAL) $notes[] = 'In Friuli te la portiamo noi: ' . eur($LOCAL['fee_cents']) . free_text($LOCAL['free_over_cents']);
 if ($PICKUP) $notes[] = 'Ritiro gratuito nel nostro laboratorio di Azzida';
 $notes[] = "Puoi aggiungere un biglietto d'auguri al pagamento";
 

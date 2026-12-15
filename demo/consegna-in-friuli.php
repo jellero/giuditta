@@ -4,7 +4,7 @@ require __DIR__ . '/inc/layout.php';
 if (!$LOCAL) { header('Location: shop.php', true, 302); exit; }
 
 page_start('Consegna a domicilio in Friuli',
-    'Gubana e dolci delle Valli del Natisone consegnati a domicilio in Friuli da noi, su prenotazione: ' . implode(', ', array_column($LOCAL['zones'], 'name')) . '. Gratis sopra ' . intdiv($LOCAL['free_over_cents'], 100) . ' €.');
+    'Gubana e dolci delle Valli del Natisone consegnati a domicilio in Friuli da noi, su prenotazione: ' . implode(', ', array_column($LOCAL['zones'], 'name')) . '. ' . eur($LOCAL['fee_cents']) . ' a consegna.');
 ?>
 <section class="page-hero hero-local"><div class="wrap split">
   <div>
@@ -33,7 +33,7 @@ page_start('Consegna a domicilio in Friuli',
   </div>
   <?= zones_table() ?>
   <ul class="pdp-notes" style="margin-top:24px">
-    <li>Consegna <?= eur($LOCAL['fee_cents']) ?>, <b>gratuita sopra <?= eur($LOCAL['free_over_cents']) ?></b></li>
+    <li>Consegna <b><?= eur($LOCAL['fee_cents']) ?></b><?= free_text($LOCAL['free_over_cents'], ', gratuita sopra ') ?></li>
     <li>Prenotazione con almeno <?= (int) $LOCAL['lead_days'] ?> giorni di anticipo</li>
     <li>Ti chiamiamo il giorno della consegna per concordare l'orario</li>
     <?php if ($PICKUP): ?><li>Preferisci passare tu? Il <b>ritiro in laboratorio</b> ad Azzida è gratuito, <?= e(days_text($PICKUP['days'])) ?></li><?php endif; ?>

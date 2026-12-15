@@ -1,8 +1,8 @@
 {
   "_nota": "UNICA fonte di verità per prodotti e prezzi. Il checkout legge i prezzi da qui (lato server): il browser non può alterarli. Prezzi in centesimi di euro. Dopo ogni modifica: python tools/build.py",
   "shipping": {
-    "flat_cents": 1200,
-    "free_over_cents": 12000,
+    "flat_cents": 1000,
+    "free_over_cents": null,
     "countries": [
       "IT",
       "SM",
@@ -10,14 +10,15 @@
     ],
     "label": "Corriere espresso",
     "days_min": 2,
-    "days_max": 4
+    "days_max": 4,
+    "_nota": "Come su Shopify: 10 € a ordine, nessuna soglia di gratuità"
   },
   "_nota_consegna": "Giorni della settimana: 0=domenica, 1=lunedì ... 6=sabato. lead_days = giorni minimi di preavviso. Le zone si riconoscono dal CAP.",
   "local_delivery": {
     "enabled": true,
     "_verificare_zone": true,
     "fee_cents": 500,
-    "free_over_cents": 4000,
+    "free_over_cents": null,
     "lead_days": 2,
     "max_days": 45,
     "zones": [
