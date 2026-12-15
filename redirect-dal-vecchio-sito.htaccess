@@ -1,0 +1,40 @@
+# Redirect dai vecchi indirizzi Drupal di www.giudittateresa.com al nuovo sito.
+# Copre tutti i 63 indirizzi trovati il 15/12/2026 (sitemap.xml + link interni).
+# Da incollare in cima al .htaccess principale QUANDO il nuovo sito prende il posto del vecchio.
+# QSD = non riporta i vecchi parametri (?page=1 ecc.). Richiede Apache 2.4.
+
+RewriteEngine On
+
+# Pagine di prova con script FTP: eliminate, rispondono "non esiste più"
+RewriteRule ^(copia|dat|dat-0|dio|mysql|test)/?$ - [G,L]
+
+# Home
+RewriteRule ^home/?$ / [R=301,L,QSD]
+
+# Storia e lavorazione
+RewriteRule ^Chi\ siamo/?$ /la-nostra-storia.php [R=301,L,QSD]
+RewriteRule ^(about|milestone|event)/ /la-nostra-storia.php [R=301,L,QSD]
+RewriteRule ^lavorazione/?$ /la-nostra-storia.php [R=301,L,QSD]
+
+# Shop e schede prodotto
+RewriteRule ^(prodotti|shop|node/110)/?$ /shop.php [R=301,L,QSD]
+RewriteRule ^delivery-food/la-gubana/?$ /prodotto.php?p=gubana-1000 [R=301,L,QSD]
+RewriteRule ^delivery-food/cuor-di-gubana/?$ /prodotto.php?p=cuor-di-gubana [R=301,L,QSD]
+RewriteRule ^delivery-food/gemme-di-gubana/?$ /prodotto.php?p=gemme-di-gubana [R=301,L,QSD]
+RewriteRule ^delivery-food/strucchi/?$ /prodotto.php?p=strucchi-200 [R=301,L,QSD]
+RewriteRule ^delivery-food/mandorlini/?$ /prodotto.php?p=mandorlini-250 [R=301,L,QSD]
+RewriteRule ^delivery-food/colombana/?$ /prodotto.php?p=colombana-850 [R=301,L,QSD]
+# Dolci freschi (senza scheda prodotto): pagina della consegna in Friuli
+RewriteRule ^delivery-food/(focaccia|mini-gubana|torta-silvana|tronco-di-gubana)/?$ /consegna-in-friuli.php [R=301,L,QSD]
+RewriteRule ^delivery-food/ /shop.php [R=301,L,QSD]
+
+# Stampa, premi, blog, recensioni
+RewriteRule ^(rassegna|blog)/?$ /premi-e-stampa.php [R=301,L,QSD]
+RewriteRule ^(blog|blog-categories|blog-tags|testimonial)/ /premi-e-stampa.php [R=301,L,QSD]
+
+# Contatti e privacy
+RewriteRule ^(contatti|node/17)/?$ /contatti.php [R=301,L,QSD]
+RewriteRule ^privacy-policy/?$ https://www.iubenda.com/privacy-policy/21456511 [R=301,L,QSD]
+
+# Vecchia mappa del sito
+RewriteRule ^sitemap\.xml$ /sitemap.php [R=301,L,QSD]

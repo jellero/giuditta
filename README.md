@@ -54,17 +54,10 @@ Un prodotto si collega a Shopify con il campo `shopify_variant` in `catalog.json
 1. In `inc/config.php` metti `DEMO = false`.
 2. Sposta il contenuto di `demo/` nella cartella principale (dopo aver salvato il vecchio sito).
 3. Su Google Search Console indica la mappa: `https://www.giudittateresa.com/sitemap.php`.
-4. Aggiungi nel `.htaccess` principale i redirect dai vecchi indirizzi Drupal, per non perdere
-   posizionamento:
-   ```
-   RewriteEngine On
-   RewriteRule ^Chi%20siamo$ /la-nostra-storia.php [R=301,L,NE]
-   RewriteRule ^lavorazione$ /la-nostra-storia.php [R=301,L]
-   RewriteRule ^prodotti$ /shop.php [R=301,L]
-   RewriteRule ^rassegna$ /premi-e-stampa.php [R=301,L]
-   RewriteRule ^blog/ /premi-e-stampa.php [R=301,L]
-   RewriteRule ^contatti$ /contatti.php [R=301,L]
-   ```
+4. Incolla in cima al `.htaccess` principale il contenuto di **`redirect-dal-vecchio-sito.htaccess`**:
+   porta ciascuno dei 63 vecchi indirizzi Drupal (pagine, schede prodotto, blog, rassegna…)
+   alla pagina nuova corrispondente con un redirect 301, così Google trasferisce il posizionamento.
+5. Dopo il passaggio, controlla in Search Console → *Pagine* che non compaiano errori 404.
 
 ## Modificare prodotti, prezzi, zone
 
